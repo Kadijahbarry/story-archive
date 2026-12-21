@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Old Story Archive</title>
+<style>
+body{margin:0;background:#2b241c;color:#f1e7d2;font-family:Georgia,serif;text-align:center}
+header{padding:24px 16px 8px}
+.paper{position:relative;max-width:900px;margin:16px auto}
+.paper img{display:block;width:100%;filter:sepia(.25)}
+.plus{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.3);backdrop-filter:blur(3px);color:#fff;font:32px/1 Arial;text-shadow:0 0 4px #000;box-shadow:0 2px 10px #0009;cursor:pointer}
+.plus:hover,.plus:focus-visible{background:rgba(255,255,255,.6)}
+dialog{width:min(720px,88vw);max-height:85vh;border:0;padding:28px;background:#f3e9d0;color:#231d14;text-align:justify;line-height:1.65}
+dialog::backdrop{background:#000b}
+dialog h2{text-align:center;text-transform:uppercase;margin:12px 0 4px;line-height:1.2}
+dialog h3{text-align:center;line-height:1.3;margin:8px 0}
+.by{text-align:center;font-style:italic;border-bottom:3px double;padding-bottom:10px}
+.close{float:right;cursor:pointer}
+figure{width:42%;margin:6px 0 10px;font-size:.8rem;text-align:center;font-style:italic}
+figure img{width:100%;filter:grayscale(1) sepia(.3)}
+.right{float:right;margin-left:18px}
+.left{float:left;margin-right:18px}
+.blur{filter:blur(5px);user-select:none}
+footer{font-size:.8rem;opacity:.7;padding:16px}
+@media(max-width:500px){figure{width:100%;float:none;margin:12px 0}.plus{width:34px;height:34px;font-size:24px}}
+</style>
+</head>
+<body>
+<header><h1>The Old Story Archive</h1><p>Press a + to open a story.</p></header>
+
+<div class="paper">
+  <img src="newspaper.png" alt="Front page of the Prager Tagblatt, 19 May 1911">
+  <button class="plus" style="left:17%;top:30%" data-open="real" aria-label="Open story 1">+</button>
+  <button class="plus" style="left:50%;top:55%" data-open="fake1" aria-label="Open story 2">+</button>
+  <button class="plus" style="left:83%;top:36%" data-open="fake2" aria-label="Open story 3">+</button>
+  <button class="plus" style="left:83%;top:70%" data-open="fake3" aria-label="Open story 4">+</button>
+</div>
+<footer>Background: Prager Tagblatt, 19 May 1911. Story inspired by Franz Kafka's The Metamorphosis.</footer>
+
+<dialog id="real">
+  <button class="close">Close</button>
+  <h2>Renting nightmare!</h2>
+  <h3>INFESTATION NIGHTMARES! A PRAGUE MAN CLAIMS TO SEE A ROACH AS LARGE AS A MAN</h3>
+  <p class="by">By Zdislav Král</p>
+  <figure class="right"><img src="photo1.jpg" alt="Picture 1"><figcaption>Caption for picture 1</figcaption></figure>
+  <p>“When I had the chance, I rushed toward the door, fearing for my life!” a 32-year-old salesman living in Prague declared to me. “There is a monster that lives in that apartment!”</p>
+  <p>While I was exploring the city of Prague, I encountered a visibly shaken, emotional man running towards the Prague Gendarmerie. “They must repay my rent at once!” the man yelled impatiently. “I was not informed I would be residing in such repugnant conditions. The insect was the size of a full-grown man!”</p>
+  <p>When I asked for an interview, he consented to recount his story to me.</p>
+  <p>On a cold December night in 1912, the man told me he was peacefully listening to the landlord's daughter who was playing the violin. He was sharing a small room in the household with two other lodgers. “They were nice people,” he said. “The father was an established man at the local bank; he even had the golden cufflinks. The mother had a fabulous kitchen, and the family always kept the house spotless; for that very reason this evening gave us such a fright.”</p>
+  <figure class="left"><img src="photo2.jpg" alt="Picture 2"><figcaption>Caption for picture 2</figcaption></figure>
+  <p>While his daughter played the violin (“It was quite lovely,” he said), the lodgers realized what they had been living next to the whole time. “Horrendous!” said he. According to him, the creature was huge vermin crawling right at them. Some people referred to it as horror reincarnated. “It's incredible,” he added, “how the father asked us to stay calm and go back to our room!”</p>
+  <p>I had a go at going and seeing the house for myself, but I was told by the man who lived below that the family was on a holiday in the countryside. As I was leaving, I saw the housekeeper of the family stepping out. Asked if she knew what happened to the monster; she said, “Yes, that creature was their eldest son.” She went on and said he was turning over, and finally, she said, he died.</p>
+  <p>But was it true? Or was this just an example of mass hysteria? We will never know.</p>
+</dialog>
+
+<dialog id="fake1"><button class="close">Close</button><h2>Clerk Misses Morning Train, Office Alarmed</h2><div class="blur" aria-hidden="true"></div></dialog>
+<dialog id="fake2"><button class="close">Close</button><h2>Lodgers Depart Flat Without Paying Rent</h2><div class="blur" aria-hidden="true"></div></dialog>
+<dialog id="fake3"><button class="close">Close</button><h2>Family Takes Tram to the Countryside</h2><div class="blur" aria-hidden="true"></div></dialog>
+
+<script>
+const filler = "<p>" + "The records of this account have faded with age and can no longer be made out. ".repeat(5) + "</p>";
+document.querySelectorAll(".blur").forEach(d => d.innerHTML = filler.repeat(3));
+document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => document.getElementById(b.dataset.open).showModal());
+document.querySelectorAll(".close").forEach(b => b.onclick = () => b.closest("dialog").close());
+</script>
+</body>
+</html>
