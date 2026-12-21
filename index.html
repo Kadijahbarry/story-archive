@@ -67,4 +67,19 @@ document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => document
 document.querySelectorAll(".close").forEach(b => b.onclick = () => b.closest("dialog").close());
 </script>
 </body>
+<style>
+.read{display:block;clear:both;margin:20px auto 0;padding:8px 16px;font:1rem Georgia,serif;cursor:pointer}
+#real.easy,#real.easy *{font-family:Georgia,serif}
+</style>
+<script>
+const story = document.getElementById("real");
+const toggle = document.createElement("button");
+toggle.className = "read";
+toggle.textContent = "Read in normal text";
+toggle.onclick = () => {
+  const easy = story.classList.toggle("easy");
+  toggle.textContent = easy ? "Read in newspaper text" : "Read in normal text";
+};
+story.appendChild(toggle);
+</script>
 </html>
